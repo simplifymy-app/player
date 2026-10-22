@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Плеєр</string>
+
+    <!-- Підписи піктограм; кожна стає описом своєї дії. -->
+    <string name="icon_back">Назад</string>
+    <string name="icon_close">Закрити</string>
+    <string name="icon_expand">Розгорнути</string>
+    <string name="icon_search">Пошук</string>
+    <string name="icon_more">Ще</string>
+    <string name="action_more_for">Більше дій для %1$s</string>
+    <string name="icon_play">Відтворити</string>
+    <string name="icon_pause">Пауза</string>
+    <string name="icon_next">Далі</string>
+    <string name="icon_previous">Назад</string>
+    <string name="icon_shuffle">Перемішати</string>
+    <string name="icon_queue">Черга</string>
+    <string name="icon_sort">Сортування</string>
+    <string name="icon_settings">Налаштування</string>
+    <string name="icon_track">Трек</string>
+    <string name="icon_album">Альбом</string>
+    <string name="icon_artist">Виконавець</string>
+    <string name="icon_playlist">Список</string>
+    <string name="icon_favorite">Улюблене</string>
+    <string name="icon_add">Додати</string>
+    <string name="icon_check">Вибрано</string>
+    <string name="icon_delete">Видалити</string>
+    <string name="icon_folder">Тека</string>
+
+    <!-- Тла піктограми застосунку. Назви кольорів, а не переклад шістнадцяткового коду. -->
+    <string name="icon_carbon">Карбон</string>
+    <string name="icon_blue">Синій</string>
+    <string name="icon_purple">Фіолетовий</string>
+    <string name="icon_magenta">Пурпуровий</string>
+    <string name="icon_teal">Бірюзовий</string>
+    <string name="icon_green">Зелений</string>
+    <string name="app_icon_hint">Застосується, коли ви вийдете із застосунку</string>
+
+    <!-- Назви мов ніколи не перекладаються; кожна читається своєю мовою. -->
+    <string name="language_system">Системна</string>
+    <string name="language_en">English</string>
+    <string name="language_uk">Українська</string>
+
+    <!-- Екрани -->
+    <string name="nav_library">Бібліотека</string>
+    <string name="nav_search">Пошук</string>
+    <string name="library_title">Бібліотека</string>
+    <string name="search_title">Пошук</string>
+    <string name="settings_title">Налаштування</string>
+    <string name="queue_title">Черга</string>
+    <string name="lyrics_title">Текст пісні</string>
+    <string name="history_title">Історія</string>
+    <string name="favorites_title">Улюблене</string>
+
+    <!-- Вкладки бібліотеки -->
+    <string name="tab_tracks">Треки</string>
+    <string name="tab_albums">Альбоми</string>
+    <string name="tab_artists">Виконавці</string>
+    <string name="tab_playlists">Списки</string>
+
+    <!-- Дії -->
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_create">Створити</string>
+    <string name="action_rename">Перейменувати</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_remove">Прибрати</string>
+    <string name="action_clear">Очистити</string>
+    <string name="action_new">Новий</string>
+    <string name="action_shuffle_all">Перемішати все</string>
+
+    <!-- Контекстні меню -->
+    <string name="menu_play_next">Відтворити далі</string>
+    <string name="menu_add_to_queue">Додати в чергу</string>
+    <string name="menu_add_favorite">Додати в улюблене</string>
+    <string name="menu_remove_favorite">Прибрати з улюбленого</string>
+    <string name="menu_add_to_playlist">Додати до списку</string>
+    <string name="menu_remove_from_playlist">Прибрати зі списку</string>
+    <string name="menu_remove_from_queue">Прибрати з черги</string>
+    <string name="menu_delete_file">Видалити з пристрою</string>
+    <string name="menu_go_to_album">Перейти до альбому</string>
+    <string name="menu_go_to_artist">Перейти до виконавця</string>
+    <string name="menu_lyrics">Текст пісні</string>
+    <string name="menu_queue">Черга</string>
+    <string name="menu_history">Історія</string>
+    <string name="menu_favorites">Улюблене</string>
+    <string name="menu_settings">Налаштування</string>
+    <string name="menu_sort_by">Сортувати за</string>
+    <string name="menu_rename_playlist">Перейменувати список</string>
+    <string name="menu_delete_playlist">Видалити список</string>
+    <string name="menu_new_playlist">Новий список</string>
+    <string name="menu_rescan">Пересканувати бібліотеку</string>
+
+    <!-- Сортування -->
+    <string name="sort_title">Назва</string>
+    <string name="sort_artist">Виконавець</string>
+    <string name="sort_album">Альбом</string>
+    <string name="sort_duration">Тривалість</string>
+    <string name="sort_date_added">Дата додавання</string>
+    <string name="sort_ascending">За зростанням</string>
+    <string name="sort_descending">За спаданням</string>
+
+    <!-- Моноширинні рядки. Кількості й тривалості форматуються, а не перекладаються. -->
+    <string name="meta_pair">%1$s · %2$s</string>
+    <string name="meta_disc">Диск %1$d</string>
+    <string name="meta_unknown_artist">Невідомий виконавець</string>
+    <string name="meta_unknown_album">Невідомий альбом</string>
+    <string name="meta_position">%1$s / %2$s</string>
+
+    <!-- Розділи -->
+    <string name="section_up_next">Далі</string>
+    <string name="section_tracks">Треки</string>
+    <string name="section_albums">Альбоми</string>
+    <string name="section_artists">Виконавці</string>
+    <string name="section_playlists">Списки</string>
+    <string name="section_playback">Відтворення</string>
+    <string name="section_library">Бібліотека</string>
+    <string name="section_appearance">Вигляд</string>
+    <string name="section_app_icon">Піктограма застосунку</string>
+    <string name="section_language">Мова</string>
+
+    <!-- Порожні стани -->
+    <string name="empty_library_title">Ще немає музики</string>
+    <string name="empty_library_message">Покладіть аудіофайли на цей пристрій — і вони з’являться тут.</string>
+    <string name="empty_search_title">Нічого не знайдено</string>
+    <string name="empty_search_message">Жоден трек, альбом чи виконавець не збігається.</string>
+    <string name="empty_playlists_title">Немає списків</string>
+    <string name="empty_playlists_message">Створіть список і додавайте до нього треки з будь-якого переліку.</string>
+    <string name="empty_favorites_title">Немає улюбленого</string>
+    <string name="empty_favorites_message">Торкніться сердечка на треку, щоб лишити його тут.</string>
+    <string name="empty_queue_title">Черга порожня</string>
+    <string name="empty_queue_message">Увімкніть щось — і воно з’явиться тут.</string>
+    <string name="empty_history_title">Ще нічого не грало</string>
+    <string name="empty_history_message">Треки, які ви слухали, з’являться тут, найновіші згори.</string>
+    <string name="empty_lyrics_title">Немає тексту</string>
+    <string name="empty_lyrics_message">Покладіть файл .lrc поруч з аудіофайлом — і текст піде синхронно.</string>
+
+    <!-- Дозвіл -->
+    <string name="permission_title">Доступ до музики</string>
+    <string name="permission_message">Плеєр читає аудіо, яке вже є на цьому пристрої. Ніщо його не залишає — застосунок не має дозволу на мережу.</string>
+    <string name="permission_grant">Надати доступ</string>
+
+    <!-- Пошук -->
+    <string name="search_placeholder">Треки, альбоми, виконавці</string>
+
+    <!-- Списки відтворення -->
+    <string name="playlist_new_title">Новий список</string>
+    <string name="playlist_name_hint">Назва списку</string>
+    <string name="playlist_rename_title">Перейменувати список</string>
+    <string name="playlist_delete_title">Видалити список?</string>
+    <string name="playlist_delete_message">Список зникне, файли лишаться.</string>
+    <string name="playlist_added">Додано до %1$s</string>
+    <string name="playlist_queued">Додано в чергу</string>
+    <string name="playlist_play_next">Відтвориться далі</string>
+
+
+    <!-- Налаштування -->
+    <string name="setting_history">Зберігати історію</string>
+    <string name="setting_history_hint">Вимкнено — нічого не записується, а список приховано</string>
+    <string name="setting_resume">Продовжувати при запуску</string>
+    <string name="setting_resume_hint">Відновити чергу й позицію з минулого разу</string>
+    <string name="setting_skip_silence">Пропускати тишу</string>
+    <string name="setting_skip_silence_hint">Скорочує тихі місця</string>
+    <string name="setting_default_sort">Сортування за умовчанням</string>
+    <string name="setting_rescan">Пересканувати бібліотеку</string>
+    <string name="setting_rescan_hint">Читає всі аудіофайли на пристрої заново</string>
+    <string name="setting_rescan_done">Знайдено %1$d треків</string>
+    <string name="setting_theme">Тема</string>
+    <string name="setting_accent">Акцент</string>
+    <string name="setting_contrast">Контраст</string>
+    <string name="setting_font">Шрифт</string>
+    <string name="setting_text_size">Розмір тексту</string>
+    <string name="setting_corner_radius">Радіус кутів</string>
+    <string name="setting_language">Мова</string>
+    <string name="setting_screen_motion">Перехід між екранами</string>
+    <string name="motion_none">Немає</string>
+    <string name="motion_fade">Згасання</string>
+
+    <!-- Варіанти теми -->
+    <string name="mode_system">Системна</string>
+    <string name="mode_light">Світла</string>
+    <string name="mode_dark">Темна</string>
+    <string name="mode_black">Чорна</string>
+    <string name="contrast_soft">М’який</string>
+    <string name="contrast_normal">Звичайний</string>
+    <string name="contrast_high">Високий</string>
+
+    <!-- Компонування -->
+    <string name="section_layout">Компонування</string>
+    <string name="setting_row_spacing">Відступи рядків</string>
+    <string name="setting_row_spacing_hint">Скільки простору отримує кожен трек у списку</string>
+    <string name="spacing_small">Малі</string>
+    <string name="spacing_medium">Середні</string>
+    <string name="spacing_large">Великі</string>
+    <string name="setting_nav_position">Розташування панелі</string>
+    <string name="setting_tabs_position">Розташування вкладок</string>
+    <string name="setting_tabs_style">Стиль вкладок</string>
+    <string name="position_top">Згори</string>
+    <string name="position_bottom">Знизу</string>
+    <string name="style_text">Текст</string>
+    <string name="style_text_icon">Обидва</string>
+    <string name="style_icon">Піктограма</string>
+
+    <!-- Кількості узгоджуються з числом: одна/кілька/багато. -->
+    <plurals name="count_tracks">
+        <item quantity="one">%1$d трек</item>
+        <item quantity="few">%1$d треки</item>
+        <item quantity="many">%1$d треків</item>
+        <item quantity="other">%1$d трека</item>
+    </plurals>
+    <plurals name="count_albums">
+        <item quantity="one">%1$d альбом</item>
+        <item quantity="few">%1$d альбоми</item>
+        <item quantity="many">%1$d альбомів</item>
+        <item quantity="other">%1$d альбома</item>
+    </plurals>
+    <plurals name="count_folders">
+        <item quantity="one">%1$d тека</item>
+        <item quantity="few">%1$d теки</item>
+        <item quantity="many">%1$d тек</item>
+        <item quantity="other">%1$d теки</item>
+    </plurals>
+    <string name="menu_folders">Теки</string>
+    <string name="setting_folders">Теки</string>
+    <string name="setting_folders_hint">Виберіть, які теки бібліотека приховує</string>
+    <string name="folders_title">Теки</string>
+    <string name="folders_section">Ігноровані</string>
+    <string name="folders_none_title">Немає тек</string>
+    <string name="folders_none_message">Покладіть аудіофайли на цей пристрій — і їхні теки з’являться тут.</string>
+</resources>

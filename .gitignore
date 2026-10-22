@@ -1,0 +1,31 @@
+# Gradle / build output
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+
+# Local machine config
+local.properties
+dist/
+
+# IDE
+*.iml
+.idea/
+# Keep shared run configurations, drop per-user IDE state
+!.run/
+
+# OS
+.DS_Store
+
+# Signing keys — never commit
+keystore.properties
+*.jks
+
+# Screenshots / scratch output
+screenshot.png
+
+# Claude local settings
+*.md
+

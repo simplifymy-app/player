@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- A record with the play triangle punched out. Full-bleed, so no launcher mask clips it. -->
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,-8a62,62 0 1,0 0,124a62,62 0 1,0 0,-124zM54,8a46,46 0 1,0 0,92a46,46 0 1,0 0,-92zM54,16a38,38 0 1,0 0,76a38,38 0 1,0 0,-76zM44,37l28,17l-28,17z" />
+</vector>

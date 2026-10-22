@@ -1,0 +1,19 @@
+package app.simplifymy.player.ui
+
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.compose.ui.platform.LocalContext
+import app.simplifymy.player.AppContainer
+import app.simplifymy.player.container
+
+@Composable
+inline fun <reified VM : ViewModel> containerViewModel(
+    key: String? = null,
+    crossinline create: (AppContainer) -> VM,
+): VM {
+    val container = LocalContext.current.container
+    return viewModel(key = key, factory = viewModelFactory { initializer { create(container) } })
+}
