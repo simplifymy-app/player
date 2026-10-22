@@ -17,10 +17,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/**
- * The queue is the player's own timeline — nothing is mirrored in a second list, so shuffle,
- * repeat and reordering are whatever ExoPlayer already does.
- */
 class MediaPlayerController(
     context: Context,
     private val scope: CoroutineScope,
@@ -97,7 +93,6 @@ class MediaPlayerController(
         controller?.seekToNextMediaItem()
     }
 
-    /** Past three seconds the button means "start this track again", as every player does. */
     override fun previous() {
         val player = controller ?: return
         if (player.currentPosition > RESTART_THRESHOLD_MS || !player.hasPreviousMediaItem()) {
@@ -105,6 +100,10 @@ class MediaPlayerController(
         } else {
             player.seekToPreviousMediaItem()
         }
+    }
+
+    override fun skipBack() {
+        controller?.seekToPreviousMediaItem()
     }
 
     override fun seekTo(positionMs: Long) {
@@ -144,11 +143,19 @@ class MediaPlayerController(
         if (from in 0 until count && to in 0 until count && from != to) player.moveMediaItem(from, to)
     }
 
+    override fun refresh(tracks: List<Track>) {
+        val player = controller ?: return
+        val byPath = tracks.associateBy { it.path }
+        for (index in 0 until player.mediaItemCount) {
+            val track = byPath[player.getMediaItemAt(index).toTrack().path] ?: continue
+            player.replaceMediaItem(index, track.toMediaItem())
+        }
+    }
+
     override fun setShuffle(shuffle: Boolean) {
         controller?.shuffleModeEnabled = shuffle
     }
 
-    /** Restores a queue without starting it; the position is seeked once the items are in. */
     fun restore(tracks: List<Track>, index: Int, positionMs: Long) {
         val player = controller ?: return
         if (tracks.isEmpty() || player.mediaItemCount > 0) return
@@ -191,11 +198,12 @@ class MediaPlayerController(
             playing = player.isPlaying,
             durationMs = duration,
             shuffle = player.shuffleModeEnabled,
+            nextIndex = player.nextMediaItemIndex,
+            previousIndex = player.previousMediaItemIndex,
         )
         _position.value = PlaybackPosition(player.currentPosition.coerceAtLeast(0), duration)
     }
 
-    /** The ticking path: only the playhead moves, so only the playhead is republished. */
     private fun publishPosition() {
         val player = controller ?: return
         val duration = player.duration.takeIf { it > 0 } ?: _position.value.durationMs

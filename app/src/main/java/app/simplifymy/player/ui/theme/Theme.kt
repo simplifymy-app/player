@@ -93,7 +93,6 @@ fun SimplifyTheme(
     }
 }
 
-/** Token swaps cross-fade at 160ms; under reduce-motion they cut. */
 @Composable
 private fun SimplifyColors.animated(reduceMotion: Boolean): SimplifyColors {
     if (reduceMotion) return this
@@ -115,7 +114,6 @@ private fun rememberReduceMotion(): Boolean {
     }
 }
 
-/** Every text call goes through a role; nothing invents a style. */
 @Composable
 fun RoleText(
     text: String,

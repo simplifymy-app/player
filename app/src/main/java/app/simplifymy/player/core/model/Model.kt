@@ -3,7 +3,6 @@ package app.simplifymy.player.core.model
 import androidx.annotation.StringRes
 import app.simplifymy.player.R
 
-/** One audio file. Everything else in the library is an aggregate over these. */
 data class Track(
     val id: Long,
     val path: String,
@@ -38,7 +37,6 @@ data class Artist(
     val durationMs: Long,
 )
 
-/** A folder on disk, and how many tracks it holds. It is only ever built from tracks. */
 data class Folder(val path: String, val trackCount: Int) {
     val name: String get() = path.substringAfterLast('/').ifEmpty { path }
 }
@@ -57,14 +55,12 @@ enum class LibraryTab(@StringRes val labelRes: Int) {
     Playlists(R.string.tab_playlists),
 }
 
-/** How much air a list row gets. All three come from the system's spacing set. */
 enum class RowSpacing(@StringRes val labelRes: Int, val dp: Int) {
     Small(R.string.spacing_small, 4),
     Medium(R.string.spacing_medium, 12),
     Large(R.string.spacing_large, 16),
 }
 
-/** How one screen gives way to the next. No bounce, no overshoot, no spring. */
 enum class ScreenMotion(@StringRes val labelRes: Int) {
     None(R.string.motion_none),
     Fade(R.string.motion_fade),
@@ -91,10 +87,6 @@ enum class SortKey(@StringRes val labelRes: Int) {
 
 data class Sorting(val key: SortKey = SortKey.Title, val descending: Boolean = false)
 
-/**
- * True when this path sits in [folder] or any folder below it. The separator matters: without it
- * ignoring `/Music` would also hide `/Music Videos`.
- */
 fun String.isInsideFolder(folder: String): Boolean =
     this == folder || startsWith("$folder/")
 

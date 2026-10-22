@@ -34,10 +34,6 @@ import app.simplifymy.player.ui.theme.enterTween
 private const val SEEK_SETTLE_MS = 800L
 private const val SEEK_EPSILON = 0.02f
 
-/**
- * A 2px track with a draggable accent handle: accent to the left of the handle, textFaint to the
- * right. The handle swells while it is held, so the grab reads without a separate pressed state.
- */
 @Composable
 fun Scrubber(
     progress: () -> Float,
@@ -50,8 +46,6 @@ fun Scrubber(
     val colors = Simplify.colors
     var dragging by remember { mutableStateOf(false) }
     var dragProgress by remember { mutableFloatStateOf(0f) }
-    // Seeking is asynchronous, so for a moment the player still reports the old position. Holding
-    // the released value stops the handle snapping back before playback catches up.
     var pending by remember { mutableStateOf<Float?>(null) }
 
     LaunchedEffect(pending) {
@@ -71,7 +65,6 @@ fun Scrubber(
         modifier
             .fillMaxWidth()
             .height(height)
-            // One gesture loop, so a tap and a drag are the same thing: press, follow, release.
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
@@ -89,7 +82,6 @@ fun Scrubber(
                 }
             }
             .drawBehind {
-                // Reading progress here keeps every tick in the draw phase.
                 val shown = when {
                     dragging -> dragProgress
                     else -> (pending ?: progress()).coerceIn(0f, 1f)
@@ -97,7 +89,6 @@ fun Scrubber(
                 val track = 2.dp.toPx()
                 val y = (size.height - track) / 2f
                 val handle = radius.dp.toPx()
-                // The handle never leaves the track, so it stays grabbable at either end.
                 val played = (size.width * shown).coerceIn(handle, size.width - handle)
                 drawRoundRect(
                     color = colors.textFaint,

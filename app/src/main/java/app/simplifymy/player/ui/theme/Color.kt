@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 
-/** The nine roles. A colour outside them is a bug. */
 @Immutable
 data class SimplifyColors(
     val background: Color,
@@ -32,7 +31,6 @@ enum class AccentPreset(val darkFill: Color, val lightFill: Color) {
     Violet(Color(0xFFA98BFF), Color(0xFF6541D6)),
 }
 
-/** Ink is declared with the fill, never derived from luminance at runtime. */
 private val DarkInk = Color(0xFF0B0B0C)
 private val LightInk = Color(0xFFFFFFFF)
 
@@ -74,7 +72,6 @@ private val Light = SimplifyColors(
     isLight = true,
 )
 
-/** Fullscreen media is black in every theme. */
 val FullscreenBackground = Color(0xFF000000)
 val FullscreenPanel = Color(0xFF1C1C1F)
 val FullscreenMuted = Color(0xFF8A8A92)

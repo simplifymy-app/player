@@ -1,6 +1,5 @@
 package app.simplifymy.player.ui.theme
 
-/** The six state-layer values, consumed by every control. */
 object States {
     const val HOVER = 0.06f
     const val PRESS = 0.12f

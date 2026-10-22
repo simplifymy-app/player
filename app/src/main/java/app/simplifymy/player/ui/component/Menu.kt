@@ -30,10 +30,6 @@ import app.simplifymy.player.ui.theme.Space
 import app.simplifymy.player.ui.theme.enterTween
 import app.simplifymy.player.ui.theme.exitTween
 
-/**
- * A menu is a panel on L2 anchored to what opened it. It fades — no shadow, no slide, no scrim,
- * because nothing behind it is disabled while it is open.
- */
 @Composable
 fun Menu(expanded: Boolean, items: List<MenuItem>, onDismiss: () -> Unit) {
     if (!expanded) return
@@ -66,7 +62,6 @@ fun Menu(expanded: Boolean, items: List<MenuItem>, onDismiss: () -> Unit) {
     }
 }
 
-/** Under the trigger and aligned to its far edge, or above it when the screen runs out. */
 private object UnderAnchor : PopupPositionProvider {
     override fun calculatePosition(
         anchorBounds: IntRect,

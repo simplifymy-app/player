@@ -18,7 +18,6 @@ import app.simplifymy.player.ui.theme.exitTween
 
 private typealias Scope = AnimatedContentTransitionScope<NavBackStackEntry>
 
-/** The four NavHost slots, resolved once so the host just hands them over. */
 @Immutable
 data class ScreenTransitions(
     val enter: Scope.() -> EnterTransition,
@@ -27,14 +26,9 @@ data class ScreenTransitions(
     val popExit: Scope.() -> ExitTransition,
 )
 
-/** Opening a record should feel like stepping into it, so detail screens grow very slightly. */
 private const val DETAIL_FROM = 0.94f
 private const val DETAIL_TO = 1.04f
 
-/**
- * Albums, artists and playlists get their own way in: the same fade, plus a small scale that
- * reverses on the way back. Under None — or reduce-motion — they cut like everything else.
- */
 @Composable
 fun rememberDetailTransitions(motion: ScreenMotion): ScreenTransitions {
     val plain = rememberScreenTransitions(motion)
@@ -51,7 +45,6 @@ fun rememberDetailTransitions(motion: ScreenMotion): ScreenTransitions {
 
 @Composable
 fun rememberScreenTransitions(motion: ScreenMotion): ScreenTransitions {
-    // Reduce-motion is the system's rule, not a preference to weigh against this one.
     val reduceMotion = LocalReduceMotion.current
     val appear = enterTween<Float>(Motion.SCREEN)
     val vanish = exitTween<Float>(Motion.SCREEN)

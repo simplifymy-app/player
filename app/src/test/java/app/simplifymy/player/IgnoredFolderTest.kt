@@ -24,7 +24,6 @@ class IgnoredFolderTest {
         assertTrue(folder.isInsideFolder(folder))
     }
 
-    /** The separator is what stops "/Music" from also hiding "/Music Videos". */
     @Test
     fun `a sibling whose name merely starts the same is outside`() {
         assertFalse("/storage/emulated/0/Music Videos/clip.mp3".isInsideFolder(folder))

@@ -19,7 +19,6 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 import kotlin.coroutines.coroutineContext
 
-/** Album art, addressed by the album's own MediaStore row. */
 data class Artwork(val uri: Uri)
 
 fun albumArtwork(albumId: Long): Artwork? =

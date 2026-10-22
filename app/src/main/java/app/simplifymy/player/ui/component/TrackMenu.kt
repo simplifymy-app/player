@@ -18,14 +18,11 @@ import app.simplifymy.player.R
 import app.simplifymy.player.container
 import app.simplifymy.player.core.model.Playlist
 import app.simplifymy.player.core.model.Track
+import app.simplifymy.player.ui.LocalEditTrack
 import app.simplifymy.player.ui.rememberPlayer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * The long-press menu every list shares. It also hosts the add-to-playlist sheet, so a screen
- * only has to place its rows.
- */
 @Composable
 fun rememberTrackMenu(
     scope: CoroutineScope,
@@ -39,7 +36,6 @@ fun rememberTrackMenu(
     val writer = context.container.mediaWriter
     val player = rememberPlayer()
     var pending by remember { mutableStateOf<Track?>(null) }
-    // The system owns the confirmation, so the app only launches the request.
     val deletion = rememberLauncherForActivityResult(
         ActivityResultContracts.StartIntentSenderForResult()
     ) { context.container.rescan() }
@@ -63,6 +59,8 @@ fun rememberTrackMenu(
     val goToArtist = stringResource(R.string.menu_go_to_artist)
     val removeLabel = removeLabelRes?.let { stringResource(it) }
     val deleteLabel = stringResource(R.string.menu_delete_file)
+    val editLabel = stringResource(R.string.menu_edit_metadata)
+    val editTrack = LocalEditTrack.current
 
     return { track ->
         buildList {
@@ -83,6 +81,7 @@ fun rememberTrackMenu(
             if (onRemove != null && removeLabel != null) {
                 add(MenuItem(removeLabel, danger = true) { onRemove(track) })
             }
+            add(MenuItem(editLabel) { editTrack(track.path) })
             add(
                 MenuItem(deleteLabel, danger = true) {
                     val request = runCatching { writer.deleteRequest(listOf(track)) }.getOrNull()

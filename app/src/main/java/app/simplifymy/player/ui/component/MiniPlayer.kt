@@ -21,7 +21,6 @@ import app.simplifymy.player.ui.theme.Sizes
 import app.simplifymy.player.ui.theme.Space
 import kotlin.math.abs
 
-/** Freezer's bar: art, title, transport, a progress hairline, and swipe to skip. */
 @Composable
 fun MiniPlayer(
     track: Track,
@@ -37,7 +36,6 @@ fun MiniPlayer(
     val colors = Simplify.colors
     Column(modifier.fillMaxWidth().background(colors.background)) {
         Hairline()
-        // The handle sits above the row, so it is reachable without covering the transport.
         Scrubber(
             progress = progress,
             onSeek = onSeek,

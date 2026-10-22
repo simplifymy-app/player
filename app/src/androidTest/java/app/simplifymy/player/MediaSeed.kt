@@ -5,10 +5,6 @@ import android.content.Context
 import android.provider.MediaStore
 import java.io.ByteArrayOutputStream
 
-/**
- * Seeds throwaway audio into MediaStore so the suite never depends on what is on the device.
- * The frames are MPEG-1 Layer III with zero main data, which decodes to silence.
- */
 object MediaSeed {
     const val FOLDER = "SimplifyE2E"
     const val ARTIST = "Simplify Tester"

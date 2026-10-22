@@ -16,7 +16,6 @@ data class FoldersUiState(
     val ignored: Set<String> = emptySet(),
     val edited: Set<String>? = null,
 ) {
-    /** What the checkboxes show: the edit in progress, or what is stored if nothing was touched. */
     val checked: Set<String> get() = edited ?: ignored
     val dirty: Boolean get() = edited != null && edited != ignored
 }

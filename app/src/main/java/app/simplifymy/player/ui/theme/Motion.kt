@@ -12,14 +12,12 @@ object Motion {
     const val TOKEN = 160
     const val CHROME = 240
     const val SCREEN = 320
-    /** Re-layout is instant. */
     const val INSTANT = 0
 
     val enter: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val exit: Easing = CubicBezierEasing(0.4f, 0f, 1f, 1f)
 }
 
-/** Under reduce-motion every duration goes to 0 and every transition is a cut. */
 @Composable
 @ReadOnlyComposable
 fun <T> enterTween(durationMs: Int): TweenSpec<T> =

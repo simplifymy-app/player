@@ -28,10 +28,6 @@ import app.simplifymy.player.ui.containerViewModel
 import app.simplifymy.player.ui.theme.Simplify
 import app.simplifymy.player.ui.theme.Space
 
-/**
- * Every folder with music in it, ticked when ignored. Untick to bring one back; the whole set is
- * written on Save, so nothing changes under the user mid-edit.
- */
 @Composable
 fun FoldersScreen(
     onBack: () -> Unit,
@@ -66,7 +62,6 @@ fun FoldersScreen(
                 GlyphRow(
                     icon = if (ignored) Icons.Check else Icons.Folder,
                     name = folder.name,
-                    // Two folders can share a name, so the row carries the path that decides it.
                     meta = folder.path,
                     tint = if (ignored) Simplify.colors.accent else null,
                     trailing = pluralStringResource(

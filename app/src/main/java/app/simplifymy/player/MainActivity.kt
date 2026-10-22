@@ -84,10 +84,6 @@ private fun rememberLocalized(language: Language): Context {
     return remember(context, language) { Locales.wrap(context, language) }
 }
 
-/**
- * The launcher entry is swapped once the app is off screen: doing it while the task is visible
- * tears the task down, which is why the setting says it applies when you leave.
- */
 @Composable
 private fun ApplyIconOnLeave(icon: AppIcon) {
     val context = LocalContext.current
@@ -101,7 +97,6 @@ private fun ApplyIconOnLeave(icon: AppIcon) {
     }
 }
 
-/** The status and navigation icons follow the app's theme, not the platform's. */
 @Composable
 private fun SystemBars() {
     val light = Simplify.colors.isLight

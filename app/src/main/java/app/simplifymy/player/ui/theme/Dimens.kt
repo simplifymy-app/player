@@ -3,7 +3,6 @@ package app.simplifymy.player.ui.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
-/** Space. Never scaled by the text-size setting. */
 object Space {
     val gutter = 4.dp
     val base = 8.dp
@@ -15,11 +14,9 @@ object Space {
     val settingsRow = 56.dp
 }
 
-/** The four-step radius scale is the user's corner-radius setting; it applies to content only. */
 enum class CornerRadius(val step: Int) { XS(2), S(4), M(6), L(14) }
 
 object Radius {
-    /** Controls hold 4 always. */
     val control = RoundedCornerShape(4.dp)
     val card = RoundedCornerShape(6.dp)
     val sheet = RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
@@ -44,7 +41,6 @@ object Sizes {
     val icon = 20.dp
 }
 
-/** The four waveform sizes. */
 object WaveHeight {
     val strip = 20.dp
     val card = 26.dp

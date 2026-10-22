@@ -50,7 +50,6 @@ import app.simplifymy.player.ui.theme.ThemeMode
 import app.simplifymy.player.util.Language
 import kotlinx.coroutines.launch
 
-/** Every option previews live. A setting that needs a restart is not ready. */
 @Composable
 fun SettingsScreen(onBack: () -> Unit, onOpenFolders: () -> Unit) {
     val context = LocalContext.current
@@ -242,10 +241,6 @@ private fun PickerRow(label: String, value: String, options: List<Pair<String, (
     }
 }
 
-/**
- * The theme enums are copied from the design system unchanged, so their labels are resolved here
- * rather than by adding a field to files every app shares.
- */
 @Composable
 private fun ThemeMode.labelRes(): Int = when (this) {
     ThemeMode.System -> R.string.mode_system
@@ -261,7 +256,6 @@ private fun Contrast.labelRes(): Int = when (this) {
     Contrast.High -> R.string.contrast_high
 }
 
-/** Font names are proper nouns; they stay literal in every locale. */
 private fun InterfaceFamily.label(): String = when (this) {
     InterfaceFamily.SpaceGrotesk -> "Space Grotesk"
     InterfaceFamily.Outfit -> "Outfit"

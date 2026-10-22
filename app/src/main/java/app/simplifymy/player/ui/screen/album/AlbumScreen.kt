@@ -71,7 +71,6 @@ fun AlbumScreen(albumId: Long, onBack: () -> Unit, onOpenArtist: (String) -> Uni
                     Artwork(albumId, Modifier.size(180.dp))
                 }
             }
-            // Freezer groups a multi-disc album by disc; a single-disc one gets no header.
             val discs = tracks.groupBy { it.discNumber }
             discs.forEach { (disc, discTracks) ->
                 if (discs.size > 1) {

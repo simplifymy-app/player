@@ -29,7 +29,6 @@ private val SpaceGrotesk by lazy { variable(R.font.space_grotesk, *WEIGHTS) }
 private val Outfit by lazy { variable(R.font.outfit, *WEIGHTS) }
 private val IBMPlexSans by lazy { variable(R.font.ibm_plex_sans, *WEIGHTS) }
 
-/** Mono is always IBM Plex Mono and is not a user choice. */
 val PlexMono by lazy {
     FontFamily(
         Font(R.font.ibm_plex_mono_regular, FontWeight.W400),
@@ -37,10 +36,6 @@ val PlexMono by lazy {
     )
 }
 
-/**
- * Space Grotesk and Outfit are Latin-only. Rather than let a Cyrillic screen fall back glyph by
- * glyph to the platform font, the family resolves to the one shipped face that covers the script.
- */
 fun InterfaceFamily.forScript(cyrillic: Boolean): InterfaceFamily =
     if (cyrillic && (this == InterfaceFamily.SpaceGrotesk || this == InterfaceFamily.Outfit)) {
         InterfaceFamily.IBMPlexSans
@@ -55,7 +50,6 @@ fun InterfaceFamily.resolve(): FontFamily = when (this) {
     InterfaceFamily.System -> FontFamily.SansSerif
 }
 
-/** The eight roles. Sans for language, mono for anything countable. There is no third case. */
 @Immutable
 data class SimplifyTypography(
     val display: TextStyle,
@@ -85,7 +79,6 @@ private fun mono(size: TextUnit, weight: Int, tracking: Float = 0f) = TextStyle(
     fontFeatureSettings = TABULAR,
 )
 
-/** Text scale multiplies font size only; hit targets, gutters and radii never scale. */
 fun simplifyTypography(family: InterfaceFamily, scale: TextScale): SimplifyTypography {
     val f = family.resolve()
     val s = scale.factor
@@ -101,6 +94,5 @@ fun simplifyTypography(family: InterfaceFamily, scale: TextScale): SimplifyTypog
     )
 }
 
-/** The section role is uppercase by construction, not by the caller remembering. */
 fun String.sectionCase(): String = uppercase()
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -25,10 +26,6 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:theme="@style/Theme.SimplifyPlayer" />
 
-        <!--
-          One alias per icon colour, exactly one enabled at a time. The launcher entry lives on the
-          alias rather than the activity, so switching colour never means shipping a second activity.
-        -->
         <activity-alias
             android:name=".Carbon"
             android:targetActivity=".MainActivity"
@@ -107,7 +104,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- The session is what the notification, lock screen and headset keys all talk to. -->
         <service
             android:name=".playback.PlaybackService"
             android:exported="true"

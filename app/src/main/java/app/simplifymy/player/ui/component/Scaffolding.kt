@@ -49,13 +49,12 @@ import app.simplifymy.player.ui.theme.States
 import app.simplifymy.player.ui.theme.enterTween
 import app.simplifymy.player.ui.theme.exitTween
 
-/** Top level: display title flush left, then icon actions. No chips, no density controls. */
 @Composable
 fun TopLevelBar(title: String, modifier: Modifier = Modifier, actions: BarActions = {}) {
     Row(
         modifier
             .fillMaxWidth()
-            .padding(start = Space.screen, end = Space.toolbarInset, top = Space.section, bottom = Space.base),
+            .padding(start = Space.screen, end = Space.screen, top = Space.section, bottom = Space.base),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RoleText(title, Simplify.type.display, modifier = Modifier.weight(1f), maxLines = 1)
@@ -63,7 +62,6 @@ fun TopLevelBar(title: String, modifier: Modifier = Modifier, actions: BarAction
     }
 }
 
-/** Detail level: back chevron, title with a mono meta sub-line, then actions. */
 @Composable
 fun DetailBar(
     title: String,
@@ -75,7 +73,7 @@ fun DetailBar(
     Row(
         modifier
             .fillMaxWidth()
-            .padding(horizontal = Space.toolbarInset, vertical = Space.base),
+            .padding(start = Space.toolbarInset, end = Space.screen, top = Space.base, bottom = Space.base),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconAction(Icons.Back, onBack)
@@ -89,7 +87,6 @@ fun DetailBar(
 
 typealias BarActions = @Composable () -> Unit
 
-/** The bar that carries the transport; one hairline above it, nothing else. */
 @Composable
 fun BottomBar(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
@@ -98,7 +95,6 @@ fun BottomBar(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
     )
 }
 
-/** The row inside a bottom bar, at the bar's own inset. */
 @Composable
 fun BarRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Row(
@@ -110,7 +106,6 @@ fun BarRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Un
     )
 }
 
-/** The action group when it sits at the foot of a screen rather than in the toolbar. */
 @Composable
 fun BottomActions(content: @Composable RowScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().background(Simplify.colors.background)) {
@@ -124,7 +119,6 @@ fun BottomActions(content: @Composable RowScope.() -> Unit) {
     }
 }
 
-/** The accent circle that carries play and pause — the only filled control on a screen. */
 @Composable
 fun TransportButton(
     playing: Boolean,
@@ -145,8 +139,6 @@ fun TransportButton(
     }
 }
 
-
-/** Sheets enter from the edge they belong to and leave the same way. */
 @Composable
 fun BottomSheet(visible: Boolean, onDismiss: () -> Unit, content: @Composable () -> Unit) {
     if (!visible) return
@@ -155,7 +147,6 @@ fun BottomSheet(visible: Boolean, onDismiss: () -> Unit, content: @Composable ()
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
       Localized {
-        // A sheet enters from the edge it belongs to, so it sits on that edge, full width.
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Column(
             Modifier
@@ -207,7 +198,6 @@ fun SimplifyDialog(
 
 @Composable
 fun Snackbar(message: String?, modifier: Modifier = Modifier) {
-    // Hold the last message so the text does not vanish before the panel finishes fading.
     var shown by remember { mutableStateOf("") }
     if (message != null) shown = message
     AnimatedVisibility(
@@ -230,7 +220,6 @@ fun Snackbar(message: String?, modifier: Modifier = Modifier) {
     }
 }
 
-/** Deleting a file is not undoable, so it is always asked for first. */
 @Composable
 fun ConfirmDialog(
     visible: Boolean,
@@ -253,7 +242,6 @@ fun ConfirmDialog(
     }
 }
 
-/** A one-field dialog: new project, rename project. */
 @Composable
 fun TextFieldDialog(
     visible: Boolean,

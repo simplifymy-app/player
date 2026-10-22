@@ -98,7 +98,6 @@ fun LibraryScreen(
             .fillMaxSize()
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
-        // The switcher and the overflow travel together, either in the bar or at the foot.
         val actions: @Composable () -> Unit = {
             navIcons()
             LibraryOverflow(
@@ -119,7 +118,6 @@ fun LibraryScreen(
                 options = LibraryTab.entries,
                 selected = state.tab,
                 onSelect = { tab -> scope.launch { pager.animateScrollToPage(tab.ordinal) } },
-                // The strip sits on the same side padding as a track row, edge for edge.
                 modifier = Modifier.padding(horizontal = Space.screen, vertical = Space.base),
                 icon = if (settings.tabsStyle == TabStyle.Text) null else { tab -> tab.icon() },
                 label = if (settings.tabsStyle == TabStyle.Icon) null
@@ -305,7 +303,6 @@ private fun LibraryOverflow(
                 add(MenuItem(stringResource(R.string.action_shuffle_all), onClick = onShuffleAll))
                 add(MenuItem(stringResource(R.string.menu_sort_by)) { sortOpen = true })
                 add(MenuItem(stringResource(R.string.menu_folders), onClick = onOpenFolders))
-                // With history off there is nothing to show, so the way in goes too.
                 if (onHistoryOffered) {
                     add(MenuItem(stringResource(R.string.menu_history), onClick = onHistory))
                 }
@@ -335,5 +332,4 @@ private fun LibraryTab.icon() = when (this) {
     LibraryTab.Artists -> Icons.Artist
     LibraryTab.Playlists -> Icons.Playlist
 }
-
 

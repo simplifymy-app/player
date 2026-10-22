@@ -42,10 +42,8 @@ import app.simplifymy.player.ui.theme.States
 import coil3.compose.rememberAsyncImagePainter
 import coil3.compose.AsyncImagePainter
 
-/** Row spacing is a setting, so every list reads it here rather than being handed it. */
 val LocalRowSpacing = staticCompositionLocalOf { RowSpacing.Medium }
 
-/** Album art on a surface tile, with the note glyph showing through when there is none. */
 @Composable
 fun Artwork(albumId: Long, modifier: Modifier = Modifier, corner: Dp? = null) {
     val shape = corner?.let(::RoundedCornerShape) ?: Radius.content(Simplify.radius)
@@ -54,8 +52,6 @@ fun Artwork(albumId: Long, modifier: Modifier = Modifier, corner: Dp? = null) {
         contentScale = ContentScale.Crop,
     )
     val state by painter.state.collectAsState()
-    // The last cover that loaded, held so it stays on screen until the next one is opaque.
-    // Without it the crossfade reveals the empty tile, and the glyph flashed between tracks.
     var held by remember { mutableStateOf<Painter?>(null) }
     LaunchedEffect(state) {
         when (val current = state) {
@@ -80,7 +76,6 @@ fun Artwork(albumId: Long, modifier: Modifier = Modifier, corner: Dp? = null) {
     }
 }
 
-/** One track. The row the whole library is made of. */
 @Composable
 fun TrackRow(
     title: String,
@@ -130,7 +125,6 @@ fun TrackRow(
     }
 }
 
-/** A grid tile: art, then a sans name over a mono meta line. */
 @Composable
 fun ArtworkCard(
     albumId: Long,
@@ -154,7 +148,6 @@ fun ArtworkCard(
     }
 }
 
-/** Artists and playlists have no art of their own, so they read as rows with a glyph. */
 @Composable
 fun GlyphRow(
     icon: SimplifyIcon,
@@ -193,7 +186,6 @@ fun GlyphRow(
     }
 }
 
-/** Every row carries a "More" button, so each one names the item it belongs to. */
 @Composable
 private fun RowMenu(subject: String, menu: () -> List<MenuItem>, tint: Color) {
     var open by remember { mutableStateOf(false) }
@@ -209,7 +201,6 @@ private fun RowMenu(subject: String, menu: () -> List<MenuItem>, tint: Color) {
 }
 
 data class MenuItem(val label: String, val danger: Boolean = false, val onClick: () -> Unit)
-
 
 @Composable
 internal fun MenuLine(item: MenuItem, onClick: () -> Unit) {

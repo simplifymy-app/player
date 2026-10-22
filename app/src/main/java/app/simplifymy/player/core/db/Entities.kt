@@ -5,7 +5,6 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** MediaStore is the source of truth; this table is a pure cache and is replaced wholesale. */
 @Entity(tableName = "tracks", indices = [Index("album_id"), Index("artist"), Index("path")])
 data class TrackEntity(
     @PrimaryKey val id: Long,
@@ -22,11 +21,9 @@ data class TrackEntity(
     @ColumnInfo(name = "date_added") val dateAdded: Long,
 )
 
-/** Keyed by path, not id, so it survives a rescan or a file move. */
 @Entity(tableName = "favorites")
 data class FavoriteEntity(@PrimaryKey val path: String)
 
-/** A folder the library pretends is not there. Stored as its absolute path, no trailing slash. */
 @Entity(tableName = "ignored_folders")
 data class IgnoredFolderEntity(@PrimaryKey val path: String)
 
@@ -54,8 +51,6 @@ data class HistoryEntity(
     val path: String,
     @ColumnInfo(name = "played_at") val playedAt: Long,
 )
-
-
 
 data class PlaylistRow(
     val id: Long,

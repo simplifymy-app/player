@@ -40,7 +40,6 @@ import app.simplifymy.player.ui.theme.Space
 import app.simplifymy.player.ui.theme.States
 import app.simplifymy.player.ui.theme.enterTween
 
-/** The state layer: ripple-free, the layer just deepens. */
 @Composable
 fun Modifier.pressable(
     onClick: () -> Unit,
@@ -113,7 +112,6 @@ fun SimplifyButton(
     }
 }
 
-/** A 44dp target around a 20dp icon; nothing smaller is tappable in this system. */
 @Composable
 fun IconAction(
     icon: SimplifyIcon,
@@ -123,12 +121,13 @@ fun IconAction(
     enabled: Boolean = true,
     size: Dp = Space.hitTarget,
     label: String? = null,
+    iconSize: Dp = Sizes.icon,
 ) {
     Box(
         modifier.size(size).pressable(onClick, enabled, Radius.control),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, tint = tint, label = label)
+        Icon(icon, tint = tint, size = iconSize, label = label)
     }
 }
 
@@ -147,10 +146,6 @@ fun DropdownPill(label: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
-/**
- * The active segment is an accent-filled radius-4 block on a surfaceAlt track. A segment shows a
- * label, an icon, or both — whichever of the two slots is given.
- */
 @Composable
 fun <T> Segmented(
     options: List<T>,
@@ -172,7 +167,6 @@ fun <T> Segmented(
         options.forEach { option ->
             val active = option == selected
             Box(
-                // Compact sizes to its content so a settings row can sit it beside a label.
                 (if (compact) Modifier else Modifier.weight(1f))
                     .height(Sizes.button)
                     .pressable(
@@ -231,7 +225,6 @@ fun Toggle(checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = M
     }
 }
 
-/** 56dp, full-bleed press state, no dividers; sans label, mono sub-line. */
 @Composable
 fun SettingsRow(
     label: String,
@@ -257,7 +250,6 @@ fun SettingsRow(
     }
 }
 
-/** Grouping comes from a header, not from dividers or cards. */
 @Composable
 fun SectionHeader(
     title: String,

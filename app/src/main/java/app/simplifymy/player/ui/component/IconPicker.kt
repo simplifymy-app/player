@@ -30,13 +30,8 @@ import app.simplifymy.player.ui.theme.Sizes
 import app.simplifymy.player.ui.theme.Space
 import app.simplifymy.player.util.AppIcon
 
-/** The adaptive foreground is drawn on 108 with only the middle 72 visible under the mask. */
 private const val MASK_SCALE = 108f / 72f
 
-/**
- * The launcher tile as the launcher will draw it: the mark full-bleed on the chosen background,
- * cropped to the mask. One asset, six backgrounds.
- */
 @Composable
 fun AppIconTile(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, corner: Dp = 15.dp) {
     Box(
@@ -56,7 +51,6 @@ fun AppIconTile(icon: AppIcon, size: Dp, modifier: Modifier = Modifier, corner: 
     }
 }
 
-/** Preview above, the six backgrounds below — the shape the gallery settles this in. */
 @Composable
 fun AppIconPicker(selected: AppIcon, onSelect: (AppIcon) -> Unit, modifier: Modifier = Modifier) {
     Column(

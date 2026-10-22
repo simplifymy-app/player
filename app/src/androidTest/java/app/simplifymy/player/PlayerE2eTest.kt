@@ -32,11 +32,8 @@ class PlayerE2eTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val compose = createAndroidComposeRule<MainActivity>()
 
-    /** Seeding must finish before the activity starts, or the first scan can race the inserts. */
     private val media = object : ExternalResource() {
         override fun before() {
-            // Layout and ignored folders are both stored, so the suite pins them rather than
-            // inheriting whatever the device was left on.
             runBlocking {
                 SettingsStore(context).update { Settings() }
                 ApplicationProvider.getApplicationContext<PlayerApp>()
@@ -46,7 +43,6 @@ class PlayerE2eTest {
             MediaSeed.insert(context, SEEDED)
         }
 
-        /** A running ticker republishes state every 50ms, so Compose never reports idle. */
         override fun after() {
             val app = ApplicationProvider.getApplicationContext<PlayerApp>()
             InstrumentationRegistry.getInstrumentation().runOnMainSync { app.container.player.pause() }
@@ -71,7 +67,6 @@ class PlayerE2eTest {
     fun tappingATrackStartsPlaybackAndShowsTheMiniPlayer() {
         awaitText(SEEDED[0])
         compose.onAllNodesWithText(SEEDED[0]).onFirst().performClick()
-        // The title also appears in the mini player, so two nodes carry it once playback starts.
         compose.waitUntil(TIMEOUT) {
             compose.onAllNodesWithText(SEEDED[0]).fetchSemanticsNodes().size >= 2
         }
@@ -104,7 +99,6 @@ class PlayerE2eTest {
         openSettings()
         compose.onNodeWithText(str(R.string.setting_theme)).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(str(R.string.mode_light)).performScrollTo().performClick()
-        // A live preview means the row is still there afterwards; nothing was recreated.
         compose.onNodeWithText(str(R.string.setting_theme)).assertIsDisplayed()
     }
 
@@ -116,7 +110,6 @@ class PlayerE2eTest {
         compose.onNodeWithText(str(R.string.search_placeholder)).assertIsDisplayed()
     }
 
-    /** The path rule itself is covered by IgnoredFolderTest; this is the one way in, twice over. */
     @Test
     fun theFoldersScreenIsReachableFromTheOverflowAndFromSettings() {
         awaitText(SEEDED[0])

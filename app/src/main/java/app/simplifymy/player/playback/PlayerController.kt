@@ -8,7 +8,6 @@ import app.simplifymy.player.core.media.albumArtwork
 import app.simplifymy.player.core.model.Track
 import kotlinx.coroutines.flow.StateFlow
 
-/** Everything that changes only when the queue or the track does. */
 data class PlaybackState(
     val track: Track? = null,
     val queue: List<Track> = emptyList(),
@@ -16,20 +15,17 @@ data class PlaybackState(
     val playing: Boolean = false,
     val durationMs: Long = 0,
     val shuffle: Boolean = false,
+    val nextIndex: Int = -1,
+    val previousIndex: Int = -1,
 ) {
     val loaded: Boolean get() = track != null
 }
 
-/**
- * The playhead, kept apart from [PlaybackState] on purpose: it ticks several times a second, and
- * folding it into the shared state recomposed every list on screen.
- */
 data class PlaybackPosition(val positionMs: Long = 0, val durationMs: Long = 0) {
     val progress: Float
         get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
 }
 
-/** One interface, so screens never learn which engine is behind it. */
 interface PlayerController {
     val state: StateFlow<PlaybackState>
     val position: StateFlow<PlaybackPosition>
@@ -39,6 +35,7 @@ interface PlayerController {
     fun pause()
     fun next()
     fun previous()
+    fun skipBack()
     fun seekTo(positionMs: Long)
     fun jumpTo(index: Int)
 
@@ -46,6 +43,7 @@ interface PlayerController {
     fun addToQueue(tracks: List<Track>)
     fun removeFromQueue(index: Int)
     fun moveInQueue(from: Int, to: Int)
+    fun refresh(tracks: List<Track>)
 
     fun setShuffle(shuffle: Boolean)
     fun release()
@@ -61,10 +59,6 @@ private const val KEY_SIZE = "size"
 private const val KEY_DATE_ADDED = "dateAdded"
 private const val KEY_FAVORITE = "favorite"
 
-/**
- * The queue lives in the player's own timeline, so a track round-trips through its MediaItem
- * rather than being mirrored in a second list.
- */
 fun Track.toMediaItem(): MediaItem {
     val extras = Bundle().apply {
         putLong(KEY_ID, id)

@@ -27,7 +27,6 @@ import app.simplifymy.player.ui.theme.RoleText
 import app.simplifymy.player.ui.theme.Simplify
 import app.simplifymy.player.ui.theme.Space
 
-/** READ_MEDIA_AUDIO from 33; below that the legacy read permission still covers audio. */
 private val AUDIO_PERMISSION =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_AUDIO
     else Manifest.permission.READ_EXTERNAL_STORAGE

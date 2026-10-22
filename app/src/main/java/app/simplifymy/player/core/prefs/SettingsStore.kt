@@ -48,7 +48,6 @@ data class Settings(
     val skipSilence: Boolean = false,
 )
 
-/** What playback needs back after the process dies. Kept apart: it changes on every track. */
 data class PlaybackMemory(
     val paths: List<String> = emptyList(),
     val index: Int = 0,
@@ -123,7 +122,6 @@ class SettingsStore(context: Context) {
     )
 
     private companion object {
-        // A path cannot contain a newline, so it is the one safe separator for a joined queue.
         const val SEPARATOR = "\n"
 
         val THEME = stringPreferencesKey("theme")

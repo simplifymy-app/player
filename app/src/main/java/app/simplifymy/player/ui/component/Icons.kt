@@ -23,7 +23,6 @@ import app.simplifymy.player.R
 import app.simplifymy.player.ui.theme.Simplify
 import app.simplifymy.player.ui.theme.Sizes
 
-/** One 20x20 viewport, 1.5 stroke, round caps and joins. Fill only on Play and More. */
 data class SimplifyIcon(val path: String, @StringRes val label: Int, val filled: Boolean = false)
 
 private const val VIEWPORT = 20f

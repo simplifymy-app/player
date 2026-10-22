@@ -9,7 +9,6 @@ import androidx.annotation.StringRes
 import app.simplifymy.player.R
 import java.util.Locale
 
-/** The shipped locales. A language is picked, or left to the system. */
 enum class Language(val tag: String, @StringRes val label: Int) {
     System("", R.string.language_system),
     English("en", R.string.language_en),
@@ -18,22 +17,13 @@ enum class Language(val tag: String, @StringRes val label: Int) {
     val locale: Locale? get() = tag.takeIf { it.isNotEmpty() }?.let(Locale::forLanguageTag)
 }
 
-/** True when the locale is normally written in Cyrillic, whatever subtags it carries. */
 fun Locale.usesCyrillic(): Boolean =
     ULocale.addLikelySubtags(ULocale.forLocale(this)).script == "Cyrl"
 
 object Locales {
-    /** Always the platform's own choice, whatever the app has set as the JVM default. */
     private val systemLocale: Locale
         get() = Resources.getSystem().configuration.locales[0]
 
-    /**
-     * A context whose resources speak [language]. Also moves the JVM default, so date and number
-     * formatting follows the same choice instead of the platform's.
-     *
-     * It wraps [context] rather than replacing it: permission and file-picker launchers find their
-     * registry by walking up from the context to the activity, and a detached one breaks that.
-     */
     fun wrap(context: Context, language: Language): Context {
         val locale = language.locale ?: systemLocale
         Locale.setDefault(locale)

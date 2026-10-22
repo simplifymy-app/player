@@ -7,10 +7,6 @@ import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import app.simplifymy.player.R
 
-/**
- * The launcher icon's background. The mark is pure white on every one of them, so the monochrome
- * and themed-icon layers work off the same asset.
- */
 enum class AppIcon(
     val alias: String,
     @StringRes val label: Int,
@@ -25,11 +21,6 @@ enum class AppIcon(
 }
 
 object AppIcons {
-    /**
-     * Each choice is a manifest activity-alias. Enabling the new one first means the app is never
-     * momentarily absent from the launcher. Applied when the app leaves the screen, because
-     * swapping the enabled component under a visible task tears the task down.
-     */
     fun apply(context: Context, icon: AppIcon) {
         if (current(context) == icon) return
         val manager = context.packageManager

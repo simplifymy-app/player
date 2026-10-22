@@ -33,7 +33,6 @@ class LibraryRepository(
 
     val ignoredFolders: Flow<List<String>> = ignoredDao.paths()
 
-    /** Every folder with tracks in it, ignored ones included: the screen shows the whole list. */
     val folders: Flow<List<Folder>> = tracksDao.all().map { tracks ->
         tracks.asSequence()
             .map { it.path.substringBeforeLast('/') }
@@ -52,13 +51,11 @@ class LibraryRepository(
         }.sortedBy { it.title.lowercase() }
     }
 
-
     val artists: Flow<List<Artist>> = tracks.map { tracks ->
         tracks.groupBy { it.artist }.map { (name, group) ->
             Artist(name, group.size, group.map { it.albumId }.distinct().size, group.sumOf { it.durationMs })
         }.sortedBy { it.name.lowercase() }
     }
-
 
     val playlists: Flow<List<Playlist>> = playlistsDao.all().map { rows ->
         rows.map { Playlist(it.id, it.name, it.trackCount, it.durationMs) }
@@ -77,7 +74,6 @@ class LibraryRepository(
     fun playlistTracks(playlistId: Long): Flow<List<Track>> =
         playlistsDao.tracks(playlistId).withFavorites()
 
-    /** MediaStore is the truth; the table is a cache, so it is swapped rather than merged. */
     suspend fun sync(): Int {
         val scanned = scanner.scan()
         tracksDao.replaceAll(scanned)
@@ -108,13 +104,11 @@ class LibraryRepository(
     suspend fun removeFromPlaylist(playlistId: Long, path: String) =
         playlistsDao.removeEntry(playlistId, path)
 
-
     suspend fun recordPlay(path: String) =
         historyDao.add(HistoryEntity(path = path, playedAt = System.currentTimeMillis()))
 
     suspend fun clearHistory() = historyDao.clear()
 
-    /** Ignored folders are filtered here, so no list has to remember to do it. */
     private fun Flow<List<TrackEntity>>.withFavorites(): Flow<List<Track>> =
         combine(this, favoritePaths, ignoredFolders) { entities, favorites, ignored ->
             entities
@@ -122,7 +116,6 @@ class LibraryRepository(
                 .map { it.toTrack(favorite = it.path in favorites) }
         }
 }
-
 
 private fun TrackEntity.toTrack(favorite: Boolean = false) = Track(
     id = id,

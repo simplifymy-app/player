@@ -14,7 +14,6 @@ import app.simplifymy.player.core.db.TrackEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Reads every audio file the platform will admit to. The only place MediaStore is queried. */
 class MediaStoreScanner(private val context: Context) {
 
     suspend fun scan(): List<TrackEntity> = withContext(Dispatchers.IO) {
@@ -54,7 +53,6 @@ class MediaStoreScanner(private val context: Context) {
             val name = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DISPLAY_NAME)
 
             while (cursor.moveToNext()) {
-                // TRACK packs the disc into the thousands: 1002 is disc 1, track 2.
                 val raw = cursor.getInt(track)
                 tracks += TrackEntity(
                     id = cursor.getLong(id),
@@ -76,7 +74,6 @@ class MediaStoreScanner(private val context: Context) {
         tracks
     }
 
-    /** Music added or removed while the app is open shows up without asking for a rescan. */
     fun changes(): Flow<Unit> = callbackFlow {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) { trySend(Unit) }
@@ -96,5 +93,4 @@ class MediaStoreScanner(private val context: Context) {
     }
 }
 
-/** MediaStore writes a literal "<unknown>" rather than leaving the column null. */
 private fun String.unknownToBlank(): String = if (this == "<unknown>") "" else this

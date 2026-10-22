@@ -12,10 +12,6 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
 import java.util.concurrent.Executors
 
-/**
- * Media3's default loader reads the URI as a file, which the album-art provider does not serve.
- * Album art comes from `loadThumbnail`, the same call the in-app images use.
- */
 @OptIn(UnstableApi::class)
 class ThumbnailBitmapLoader(private val context: Context) : BitmapLoader {
 

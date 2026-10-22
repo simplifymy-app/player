@@ -6,7 +6,6 @@ import java.io.File
 
 data class LyricLine(val offsetMs: Long, val text: String)
 
-/** An .lrc file beside the audio file. Nothing is fetched — the app has no network permission. */
 class LyricsReader {
 
     suspend fun read(audioPath: String): List<LyricLine> = withContext(Dispatchers.IO) {
@@ -33,6 +32,5 @@ class LyricsReader {
     }
 }
 
-/** The line that should be lit at [positionMs], or -1 before the first one. */
 fun List<LyricLine>.activeIndexAt(positionMs: Long): Int =
     indexOfLast { it.offsetMs <= positionMs }

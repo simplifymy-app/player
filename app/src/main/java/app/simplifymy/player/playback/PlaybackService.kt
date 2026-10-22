@@ -19,10 +19,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/**
- * The session is what the notification, lock screen and headset keys talk to. ExoPlayer handles
- * audio focus, becoming-noisy and gapless itself, so none of that is written here.
- */
 @OptIn(UnstableApi::class)
 class PlaybackService : MediaSessionService() {
 
@@ -49,8 +45,6 @@ class PlaybackService : MediaSessionService() {
                 .apply { setSmallIcon(R.drawable.ic_notification) }
         )
 
-        // Skip-silence lives on ExoPlayer itself, so the service reads the setting rather than
-        // routing a custom command through the session.
         val settings = SettingsStore(this)
         scope.launch {
             settings.settings.map { it.skipSilence }.distinctUntilChanged().collect {
@@ -61,7 +55,6 @@ class PlaybackService : MediaSessionService() {
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
 
-    /** Swiping the task away should not keep a paused notification alive. */
     override fun onTaskRemoved(rootIntent: Intent?) {
         val player = session?.player
         if (player == null || !player.playWhenReady || player.mediaItemCount == 0) {

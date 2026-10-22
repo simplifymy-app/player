@@ -22,8 +22,6 @@ interface TrackDao {
     @Query("SELECT * FROM tracks WHERE path IN (:paths)")
     suspend fun byPaths(paths: List<String>): List<TrackEntity>
 
-
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(tracks: List<TrackEntity>)
 
@@ -68,7 +66,6 @@ interface IgnoredFolderDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addAll(folders: List<IgnoredFolderEntity>)
 
-    /** The screen edits the whole set at once, so it is saved the same way. */
     @Transaction
     suspend fun replaceAll(paths: Collection<String>) {
         clear()
