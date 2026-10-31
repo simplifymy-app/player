@@ -177,6 +177,7 @@
     <string name="setting_tabs_style">Стиль вкладок</string>
     <string name="position_top">Згори</string>
     <string name="position_bottom">Знизу</string>
+    <string name="position_hidden">Приховано</string>
     <string name="style_text">Текст</string>
     <string name="style_text_icon">Обидва</string>
     <string name="style_icon">Піктограма</string>

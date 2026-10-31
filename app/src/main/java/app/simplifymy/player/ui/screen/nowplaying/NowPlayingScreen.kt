@@ -318,9 +318,9 @@ fun NowPlayingScreen(
                         tint = if (state.shuffle) colors.accent else colors.textMuted,
                         iconSize = 24.dp,
                     )
-                    IconAction(Icons.Previous, player::previous, size = 60.dp, iconSize = 34.dp)
+                    IconAction(Icons.Previous, player::previous, tint = colors.textMuted, size = 60.dp, iconSize = 24.dp)
                     TransportButton(state.playing, player::toggle, size = 76.dp)
-                    IconAction(Icons.Next, player::next, size = 60.dp, iconSize = 34.dp)
+                    IconAction(Icons.Next, player::next, tint = colors.textMuted, size = 60.dp, iconSize = 24.dp)
                     IconAction(
                         Icons.Heart,
                         { scope.launch { library.setFavorite(track.path, !track.favorite) } },

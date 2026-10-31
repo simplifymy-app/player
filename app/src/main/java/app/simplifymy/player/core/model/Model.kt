@@ -69,6 +69,7 @@ enum class ScreenMotion(@StringRes val labelRes: Int) {
 enum class BarPosition(@StringRes val labelRes: Int) {
     Top(R.string.position_top),
     Bottom(R.string.position_bottom),
+    Hidden(R.string.position_hidden),
 }
 
 enum class TabStyle(@StringRes val labelRes: Int) {

@@ -177,6 +177,7 @@
     <string name="setting_tabs_style">Tabs style</string>
     <string name="position_top">Top</string>
     <string name="position_bottom">Bottom</string>
+    <string name="position_hidden">Hidden</string>
     <string name="style_text">Text</string>
     <string name="style_text_icon">Both</string>
     <string name="style_icon">Icon</string>

@@ -107,8 +107,8 @@ fun PlayerShell(settings: AppSettings, modifier: Modifier = Modifier) {
 
         val onSearch = destination?.hasRoute(Search::class) == true
         val navIcons: @Composable () -> Unit = {
-            NavIcon(Icons.Playlist, R.string.nav_library, !onSearch) { goTo(Library) }
-            NavIcon(Icons.Search, R.string.nav_search, onSearch) { goTo(Search) }
+            if (onSearch) NavIcon(Icons.Playlist, R.string.nav_library) { goTo(Library) }
+            else NavIcon(Icons.Search, R.string.nav_search) { goTo(Search) }
         }
         val chromeBelow = state.loaded
 
@@ -264,11 +264,11 @@ private fun PlayerNavHost(
 }
 
 @Composable
-private fun NavIcon(icon: SimplifyIcon, labelRes: Int, active: Boolean, onClick: () -> Unit) {
+private fun NavIcon(icon: SimplifyIcon, labelRes: Int, onClick: () -> Unit) {
     IconAction(
         icon = icon,
         onClick = onClick,
-        tint = if (active) Simplify.colors.accent else Simplify.colors.textMuted,
+        tint = Simplify.colors.textMuted,
         label = stringResource(labelRes),
     )
 }

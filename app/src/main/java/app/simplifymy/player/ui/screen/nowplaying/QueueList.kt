@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,7 +27,9 @@ fun QueueList(modifier: Modifier = Modifier) {
     val moveDown = stringResource(R.string.icon_next)
     val remove = stringResource(R.string.menu_remove_from_queue)
 
-    LazyColumn(modifier) {
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = state.index.coerceAtLeast(0))
+
+    LazyColumn(modifier, state = listState) {
         itemsIndexed(state.queue, key = { index, track -> "$index-${track.path}" }) { index, track ->
             TrackRow(
                 title = track.title,

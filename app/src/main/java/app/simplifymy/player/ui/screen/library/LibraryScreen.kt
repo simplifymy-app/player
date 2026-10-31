@@ -110,7 +110,8 @@ fun LibraryScreen(
                 onHistoryOffered = settings.keepHistory,
             )
         }
-        TopLevelBar(stringResource(R.string.library_title)) {
+        val title = if (settings.tabsPosition == BarPosition.Hidden) state.tab.labelRes else R.string.library_title
+        TopLevelBar(stringResource(title)) {
             if (settings.navPosition == BarPosition.Top) actions()
         }
         val tabs: @Composable () -> Unit = {

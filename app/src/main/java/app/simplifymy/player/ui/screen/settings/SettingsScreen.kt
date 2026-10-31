@@ -121,7 +121,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenFolders: () -> Unit) {
             )
             SettingsRow(stringResource(R.string.setting_nav_position)) {
                 Segmented(
-                    options = BarPosition.entries,
+                    options = listOf(BarPosition.Top, BarPosition.Bottom),
                     selected = settings.navPosition,
                     onSelect = { value -> edit { it.copy(navPosition = value) } },
                     compact = true,
