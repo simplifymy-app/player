@@ -29,3 +29,4 @@ screenshot.png
 # Claude local settings
 *.md
 
+!README.md
